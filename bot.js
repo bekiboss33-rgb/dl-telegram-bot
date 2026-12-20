@@ -248,6 +248,7 @@ async function solveQuiz(page) {
                 await Promise.all([
                     page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => {}),
                     confirmBtn.click()
+                    
                 ]);
             }
         }
@@ -255,3 +256,12 @@ async function solveQuiz(page) {
 }
 
 console.log("🤖 Digital Amhara Telegram Bot is running...");
+// Render Web Service እንዳይዘጋ ቀላል HTTP Port መክፈት
+const http = require('http');
+const PORT = process.env.PORT || 10000;
+http.createServer((req, res) => {
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.end('Digital Amhara Telegram Bot is running!');
+}).listen(PORT, () => {
+    console.log(`Health check server listening on port ${PORT}`);
+});
